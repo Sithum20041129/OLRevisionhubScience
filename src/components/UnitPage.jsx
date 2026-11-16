@@ -184,10 +184,10 @@ export default function UnitPage({ onOpenQuiz, onOpenFlashcards }) {
                 type="button"
                 onClick={() => navigate('/')}
                 className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/30 hover:bg-white/50 backdrop-blur-md border border-white/30 text-slate-800 text-xs font-bold transition-all duration-200 cursor-pointer shadow-2xs group"
-                title={isSinhala ? 'සියලුම පාඩම් වෙත යන්න' : 'View All Topics / Lessons'}
+                title="View All Topics / Lessons"
               >
                 <Layers className="w-4 h-4 text-slate-600 group-hover:scale-110 group-hover:text-slate-900 transition-transform" />
-                <span>{isSinhala ? 'සියලු පාඩම්' : 'All Topics'}</span>
+                <span>All Topics</span>
               </button>
 
               {/* Previous Lesson Button */}
@@ -199,10 +199,10 @@ export default function UnitPage({ onOpenQuiz, onOpenFlashcards }) {
                   ? 'bg-white/30 hover:bg-white/50 backdrop-blur-md text-slate-800 border-white/30 cursor-pointer shadow-2xs'
                   : 'bg-white/10 text-slate-400 border-white/20 cursor-not-allowed opacity-50'
                   }`}
-                title={prevUnit ? (isSinhala ? `පෙර පාඩම: ${prevUnit.titleSi}` : `Previous: ${prevUnit.titleEn}`) : undefined}
+                title={prevUnit ? `Previous: ${prevUnit.titleEn}` : undefined}
               >
                 <ChevronLeft className="w-4 h-4" />
-                <span>{isSinhala ? 'පෙර පාඩම' : 'Prev Lesson'}</span>
+                <span>Prev Lesson</span>
               </button>
 
               {/* Next Lesson Button */}
@@ -214,9 +214,9 @@ export default function UnitPage({ onOpenQuiz, onOpenFlashcards }) {
                   ? 'bg-white/30 hover:bg-white/50 backdrop-blur-md text-slate-800 border-white/30 cursor-pointer shadow-2xs'
                   : 'bg-white/10 text-slate-400 border-white/20 cursor-not-allowed opacity-50'
                   }`}
-                title={nextUnit ? (isSinhala ? `ඊළඟ පාඩම: ${nextUnit.titleSi}` : `Next: ${nextUnit.titleEn}`) : undefined}
+                title={nextUnit ? `Next: ${nextUnit.titleEn}` : undefined}
               >
-                <span>{isSinhala ? 'ඊළඟ පාඩම' : 'Next Lesson'}</span>
+                <span>Next Lesson</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
 
@@ -230,12 +230,12 @@ export default function UnitPage({ onOpenQuiz, onOpenFlashcards }) {
                 {copiedLink ? (
                   <>
                     <Check className="w-4 h-4 text-emerald-600" />
-                    <span className="text-emerald-700 font-bold">{isSinhala ? 'පිටපත් කළා!' : 'Copied!'}</span>
+                    <span className="text-emerald-700 font-bold">Copied!</span>
                   </>
                 ) : (
                   <>
                     <Share2 className="w-4 h-4 text-slate-600" />
-                    <span>{isSinhala ? 'බෙදාගන්න' : 'Share'}</span>
+                    <span>Share</span>
                   </>
                 )}
               </button>
