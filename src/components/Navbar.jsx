@@ -14,7 +14,6 @@ export default function Navbar({ onOpenUpload }) {
   const [barCategoryFilter, setBarCategoryFilter] = useState('all'); // 'all' | 'biology' | 'chemistry' | 'physics'
 
   const lessonsBarRef = useRef(null);
-  const isSinhala = language === 'si';
 
   // Close lessons bar when clicking outside
   useEffect(() => {
@@ -31,7 +30,7 @@ export default function Navbar({ onOpenUpload }) {
     };
   }, [lessonsBarOpen]);
 
-  // Filter lessons inside the lessons bar
+  // Filter lessons inside the lessons bar (allows searching in English or Sinhala)
   const displayedLessons = unitsData.filter((u) => {
     if (barGradeFilter !== 'all' && u.grade !== barGradeFilter) return false;
     if (barCategoryFilter !== 'all' && u.category !== barCategoryFilter) return false;
@@ -72,15 +71,15 @@ export default function Navbar({ onOpenUpload }) {
                 </span>
               </div>
               <span className="text-[10px] text-gray-500 font-semibold tracking-wide -mt-1">
-                {isSinhala ? 'සා/පෙළ විද්‍යා පුනරීක්ෂණය' : 'Online Revision Platform'}
+                Online Revision Platform
               </span>
             </div>
           </Link>
 
-          {/* Center: Centered Navigation Links with "Lessons" Dropdown Bar Trigger */}
+          {/* Center: Navigation Links in English for both mediums */}
           <div className="hidden md:flex flex-1 items-center justify-center space-x-6 lg:space-x-8 text-sm">
             <Link className="text-gray-600 hover:text-[#602d92] transition font-semibold" to="/">
-              {isSinhala ? 'මුල් පිටුව' : 'Home'}
+              Home
             </Link>
 
             {/* "Lessons" Interactive Dropdown Button */}
@@ -95,36 +94,36 @@ export default function Navbar({ onOpenUpload }) {
                 aria-expanded={lessonsBarOpen}
               >
                 <Layers className="w-4 h-4" />
-                <span>{isSinhala ? 'පාඩම් (Lessons)' : 'Lessons'}</span>
+                <span>Lessons</span>
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${lessonsBarOpen ? 'rotate-180' : ''}`} />
               </button>
             </div>
 
             <a className="text-gray-600 hover:text-[#602d92] transition font-semibold" href="#teachers">
-              {isSinhala ? 'ගුරු මඩුල්ල' : 'Teachers'}
+              Teachers
             </a>
             <a className="text-gray-600 hover:text-[#602d92] transition font-semibold" href="#timetable">
-              {isSinhala ? 'කාලසටහන' : 'Timetable'}
+              Timetable
             </a>
             <a className="text-gray-600 hover:text-[#602d92] transition font-semibold" href="#features">
-              {isSinhala ? 'විශේෂාංග' : 'Features'}
+              Features
             </a>
             <a className="text-gray-600 hover:text-[#602d92] transition font-semibold" href="#faq">
               FAQ
             </a>
           </div>
 
-          {/* Right: Actions (Bilingual Toggle, AI Import & Login Button) */}
+          {/* Right: Actions (AI Import, Bilingual Switcher & Login Button) */}
           <div className="hidden md:flex items-center space-x-2.5 flex-shrink-0">
             {/* AI Import Studio Trigger */}
             {onOpenUpload && (
               <button
                 onClick={onOpenUpload}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-[#602d92] text-[#602d92] hover:text-white border border-purple-200 text-xs font-bold transition shadow-2xs cursor-pointer group"
-                title={isSinhala ? 'Gemini AI ප්‍රශ්න පත්‍ර ඇතුළත් කිරීම' : 'Import Questions & Flashcards via AI'}
+                title="Import Questions & Flashcards via AI"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#602d92] group-hover:text-amber-300 transition-colors" />
-                <span>{isSinhala ? 'AI ඇතුළත් කිරීම' : 'AI Import'}</span>
+                <span>AI Import</span>
               </button>
             )}
 
@@ -145,7 +144,7 @@ export default function Navbar({ onOpenUpload }) {
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-xl bg-[#602d92] hover:bg-purple-800 text-white font-bold text-xs shadow-md transition"
             >
-              {isSinhala ? 'ඇතුල් වන්න (Login)' : 'Login'}
+              Login
             </a>
           </div>
 
@@ -186,10 +185,10 @@ export default function Navbar({ onOpenUpload }) {
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-gray-900 leading-tight">
-                    {isSinhala ? 'ලබාගත හැකි සියලුම විද්‍යාව පාඩම්' : 'Available Science Lessons'}
+                    Available Science Lessons
                   </h3>
                   <p className="text-xs text-gray-500">
-                    {isSinhala ? 'අදාළ පාඩමට ඍජුවම පිවිසීමට ඒ මත ක්ලික් කරන්න' : 'Click on any lesson below to jump directly to it'}
+                    Click on any lesson below to jump directly to it
                   </p>
                 </div>
               </div>
@@ -199,7 +198,7 @@ export default function Navbar({ onOpenUpload }) {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <input
                   type="text"
-                  placeholder={isSinhala ? 'පාඩම් නම හෝ අංකයෙන් සොයන්න...' : 'Search lessons by title or #...'}
+                  placeholder="Search lessons by title or #..."
                   value={barSearch}
                   onChange={(e) => setBarSearch(e.target.value)}
                   className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-[#602d92] focus:bg-white transition"
@@ -216,7 +215,7 @@ export default function Navbar({ onOpenUpload }) {
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
-                  {isSinhala ? 'සියල්ල' : 'All'}
+                  All
                 </button>
                 <button
                   onClick={() => setBarGradeFilter(10)}
@@ -226,7 +225,7 @@ export default function Navbar({ onOpenUpload }) {
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
-                  {isSinhala ? '10 ශ්‍රේණිය' : 'Grade 10'}
+                  Grade 10
                 </button>
                 <button
                   onClick={() => setBarGradeFilter(11)}
@@ -236,7 +235,7 @@ export default function Navbar({ onOpenUpload }) {
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
-                  {isSinhala ? '11 ශ්‍රේණිය' : 'Grade 11'}
+                  Grade 11
                 </button>
               </div>
 
@@ -253,7 +252,7 @@ export default function Navbar({ onOpenUpload }) {
             {/* Discipline Filter Chips */}
             <div className="flex items-center gap-2 pt-3 pb-4 overflow-x-auto text-xs">
               <span className="font-semibold text-gray-400 uppercase tracking-wider text-[11px] shrink-0">
-                {isSinhala ? 'විෂය ක්ෂේත්‍රය:' : 'Discipline:'}
+                Discipline:
               </span>
               <button
                 onClick={() => setBarCategoryFilter('all')}
@@ -261,7 +260,7 @@ export default function Navbar({ onOpenUpload }) {
                   barCategoryFilter === 'all' ? 'bg-slate-900 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
-                {isSinhala ? 'සියලු විෂයයන්' : 'All Branches'}
+                All Branches
               </button>
               <button
                 onClick={() => setBarCategoryFilter('biology')}
@@ -269,7 +268,7 @@ export default function Navbar({ onOpenUpload }) {
                   barCategoryFilter === 'biology' ? 'bg-emerald-700 text-white' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                 }`}
               >
-                🌱 {isSinhala ? 'ජීව විද්‍යාව' : 'Biology'}
+                🌱 Biology
               </button>
               <button
                 onClick={() => setBarCategoryFilter('chemistry')}
@@ -277,7 +276,7 @@ export default function Navbar({ onOpenUpload }) {
                   barCategoryFilter === 'chemistry' ? 'bg-amber-700 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
                 }`}
               >
-                🧪 {isSinhala ? 'රසායන විද්‍යාව' : 'Chemistry'}
+                🧪 Chemistry
               </button>
               <button
                 onClick={() => setBarCategoryFilter('physics')}
@@ -285,7 +284,7 @@ export default function Navbar({ onOpenUpload }) {
                   barCategoryFilter === 'physics' ? 'bg-[#602d92] text-white' : 'bg-purple-50 text-[#602d92] hover:bg-purple-100'
                 }`}
               >
-                ⚡ {isSinhala ? 'භෞතික විද්‍යාව' : 'Physics'}
+                ⚡ Physics
               </button>
             </div>
 
@@ -294,8 +293,8 @@ export default function Navbar({ onOpenUpload }) {
               {displayedLessons.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {displayedLessons.map((unit) => {
-                    const title = isSinhala ? unit.titleSi : unit.titleEn;
-                    const secondary = isSinhala ? unit.titleEn : unit.titleSi;
+                    const title = unit.titleEn;
+                    const secondary = unit.titleSi;
                     const catBadge = {
                       biology: { emoji: '🌱', bg: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
                       chemistry: { emoji: '🧪', bg: 'bg-amber-50 text-amber-700 border-amber-200' },
@@ -337,7 +336,7 @@ export default function Navbar({ onOpenUpload }) {
                 </div>
               ) : (
                 <div className="text-center py-8 text-gray-400 text-xs">
-                  {isSinhala ? 'සෙවුමට ගැළපෙන පාඩම් හමු නොවීය.' : 'No lessons matched your search.'}
+                  No lessons matched your search.
                 </div>
               )}
             </div>
@@ -345,14 +344,14 @@ export default function Navbar({ onOpenUpload }) {
             {/* Bottom quick action link */}
             <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
               <span>
-                {isSinhala ? `පාඩම් ${displayedLessons.length} ක් සූදානම්` : `${displayedLessons.length} lessons available`}
+                {displayedLessons.length} lessons available
               </span>
               <a
                 href="#units"
                 onClick={() => setLessonsBarOpen(false)}
                 className="font-bold text-[#602d92] hover:underline flex items-center gap-1"
               >
-                <span>{isSinhala ? 'සියලු පාඩම් පිටුවේ පහළින් බලන්න' : 'View full cards below'}</span>
+                <span>View full cards below</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -381,7 +380,7 @@ export default function Navbar({ onOpenUpload }) {
             className="w-full flex items-center justify-center gap-2 text-white bg-[#602d92] font-bold py-2.5 rounded-xl shadow-xs text-xs"
           >
             <Layers className="w-4 h-4" />
-            <span>{isSinhala ? 'සියලුම පාඩම් ලැයිස්තුව (Lessons)' : 'Open Lessons Bar'}</span>
+            <span>Open Lessons Bar</span>
           </button>
 
           <a 
@@ -422,7 +421,7 @@ export default function Navbar({ onOpenUpload }) {
               className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-purple-50 text-[#602d92] font-bold text-xs border border-purple-200"
             >
               <Sparkles className="w-4 h-4" />
-              <span>{isSinhala ? 'AI ප්‍රශ්න පත්‍ර ඇතුළත් කිරීම' : 'AI Question Ingestion'}</span>
+              <span>AI Question Ingestion</span>
             </button>
           )}
 
