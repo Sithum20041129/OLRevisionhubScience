@@ -382,7 +382,6 @@ export default function UnitPage({ onOpenQuiz, onOpenFlashcards }) {
             isSinhala={isSinhala}
             activeSubtopicId={activeRevisionTabId}
             onSubtopicChange={(tabId) => setActiveRevisionTabId(tabId)}
-            onOpenSubtopicModal={(sub) => setActiveSubtopic(sub)}
           />
         )}
 

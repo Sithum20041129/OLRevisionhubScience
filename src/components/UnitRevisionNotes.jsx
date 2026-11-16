@@ -4,7 +4,6 @@ import {
   Sparkles, 
   Layers, 
   ZoomIn, 
-  Maximize2,
   X,
   Languages,
   ChevronLeft,
@@ -16,7 +15,6 @@ import FormattedContent, { InlineText } from './FormattedContent';
 export default function UnitRevisionNotes({ 
   revisionData, 
   isSinhala: initialIsSinhala, 
-  onOpenSubtopicModal,
   activeSubtopicId,
   onSubtopicChange
 }) {
@@ -147,15 +145,6 @@ export default function UnitRevisionNotes({
                   සිංහල
                 </button>
               </div>
-
-              <button
-                type="button"
-                onClick={() => onOpenSubtopicModal && onOpenSubtopicModal(activeSubtopic)}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-purple-50 hover:bg-[#602d92] text-[#602d92] hover:text-white font-bold text-xs border border-purple-200 transition-all cursor-pointer shadow-xs"
-              >
-                <Maximize2 className="w-4 h-4" />
-                <span>{isSi ? 'සම්පූර්ණ තිරයෙන් කියවන්න' : 'Open Reader Modal'}</span>
-              </button>
             </div>
           </div>
 
